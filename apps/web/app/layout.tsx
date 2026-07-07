@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./upload-styles.css";
 
 export default function RootLayout({
   children

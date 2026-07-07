@@ -56,7 +56,7 @@
 | LM-005  | Done        | 2026-07-07   | Env matrix, runtime config validation, and secret-handling guidance                                  |
 | LM-006  | Done        | 2026-07-07   | Responsive app shell, design tokens, and shared UI primitives                                        |
 | LM-007  | Done        | 2026-07-07   | Mature design system, theme tokens, and reusable primitives                                          |
-| LM-008  | Pending     | 2026-07-07   | Upload UI                                                                                            |
+| LM-008  | Done        | 2026-07-07   | Drag-and-drop upload workflow with validation and state machine                                      |
 | LM-009  | Pending     | 2026-07-07   | Client-side CSV parsing                                                                              |
 | LM-010  | Pending     | 2026-07-07   | Preview table and virtualization                                                                     |
 | LM-011  | Pending     | 2026-07-07   | Confirm import flow                                                                                  |
@@ -576,6 +576,20 @@
 **Handover Notes**
 
 - Keep upload state separate from preview state.
+
+**Implementation Notes**
+
+- Moved the upload workflow into `apps/web/features/upload` with a client-side state machine, validation helpers, telemetry events, and a dedicated UI card.
+- Added drag-and-drop, file picker, reset behavior, file summary, estimated rows, validation messaging, and keyboard-accessible activation.
+- Kept validation order aligned with the planned sequence: selected file, extension/MIME, size, readability placeholder, then preview integration later.
+
+**Verification**
+
+- `pnpm --filter @leadmorph-ai/web typecheck`
+- `pnpm lint`
+- `pnpm --filter @leadmorph-ai/web build`
+- Browser visual verification on the local app
+- `pnpm verify` remains pending because the current environment timed out before completion
 
 ---
 

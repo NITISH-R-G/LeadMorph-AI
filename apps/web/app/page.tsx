@@ -1,30 +1,22 @@
 import type { CSSProperties } from "react";
 import {
+  Alert,
   AppShell,
   Badge,
-  Alert,
   Button,
   Card,
   Checkbox,
   Container,
-  Dropzone,
   EmptyState,
   Grid,
   Input,
   Label,
   Progress,
   Section,
-  Skeleton,
   Spinner,
   Stack
 } from "@leadmorph-ai/ui";
-
-const previewRows = [
-  { source: "Full Name", mappedTo: "name", confidence: "98%" },
-  { source: "Email Address", mappedTo: "email", confidence: "96%" },
-  { source: "Mobile", mappedTo: "mobile", confidence: "94%" },
-  { source: "Company", mappedTo: "company", confidence: "91%" }
-];
+import { UploadFeature } from "../features/upload/components";
 
 const importStats = [
   { label: "Rows detected", value: "2,486" },
@@ -54,7 +46,7 @@ export default function HomePage() {
                 <div className="lm-hero-grid">
                   <Stack gap="1.25rem" className="lm-prose">
                     <div>
-                      <Badge tone="success">LM-006 foundation</Badge>
+                      <Badge tone="success">LM-008 upload workflow</Badge>
                     </div>
                     <h1>
                       Import leads with a shell that feels ready for production.
@@ -84,39 +76,7 @@ export default function HomePage() {
                     </div>
                   </Stack>
 
-                  <Dropzone
-                    className="lm-stack"
-                    aria-label="CSV upload dropzone"
-                  >
-                    <Stack gap="1rem">
-                      <div>
-                        <Badge tone="accent">Dropzone</Badge>
-                      </div>
-                      <div className="lm-prose">
-                        <h2 className="lm-dropzone__title">
-                          Drop your CSV here
-                        </h2>
-                        <p className="lm-dropzone__hint">
-                          Supported for future upload, preview, and mapping
-                          stages. The upload area is designed as the product
-                          centerpiece.
-                        </p>
-                      </div>
-                      <div className="lm-panel">
-                        <Stack gap="0.6rem">
-                          <Skeleton
-                            style={{ height: "0.9rem", width: "72%" }}
-                          />
-                          <Skeleton
-                            style={{ height: "0.9rem", width: "52%" }}
-                          />
-                          <Skeleton
-                            style={{ height: "0.9rem", width: "84%" }}
-                          />
-                        </Stack>
-                      </div>
-                    </Stack>
-                  </Dropzone>
+                  <UploadFeature />
                 </div>
               </div>
             </Stack>
@@ -212,17 +172,24 @@ export default function HomePage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {previewRows.map((row) => (
-                        <tr key={row.source}>
-                          <td>{row.source}</td>
-                          <td>{row.mappedTo}</td>
-                          <td>{row.confidence}</td>
-                          <td>
-                            Compatible with virtualization and horizontal
-                            scrolling.
-                          </td>
-                        </tr>
-                      ))}
+                      <tr>
+                        <td>Full Name</td>
+                        <td>name</td>
+                        <td>98%</td>
+                        <td>
+                          Compatible with virtualization and horizontal
+                          scrolling.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Email Address</td>
+                        <td>email</td>
+                        <td>96%</td>
+                        <td>
+                          Compatible with virtualization and horizontal
+                          scrolling.
+                        </td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
