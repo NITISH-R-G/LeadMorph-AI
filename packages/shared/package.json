@@ -6,7 +6,8 @@
     "build": "tsc -b",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "node --import tsx --test tests/**/*.test.ts"
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "coverage": "c8 --reporter=text --reporter=lcov --check-coverage --branches 90 --functions 90 --lines 90 --statements 90 node --import tsx --test tests/**/*.test.ts"
   },
   "dependencies": {
     "zod": "^4.0.17"

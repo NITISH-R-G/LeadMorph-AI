@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   apiErrorSchema,
+  createValidationError,
   crmRecordSchema,
   dataSourceSchema,
   errorCodeSchema,
   importProcessResponseSchema,
+  isStringRecord,
+  readEnv,
   requestIdBrandSchema
 } from "../src/index.js";
 
@@ -110,4 +113,31 @@ test("import process response schema validates happy path responses", () => {
 
 test("branded request ids remain schema validated", () => {
   assert.equal(requestIdBrandSchema.safeParse("req_123").success, true);
+});
+
+test("readEnv returns env values and fallbacks", () => {
+  const previous = process.env.TEST_SHARED_ENV;
+  delete process.env.TEST_SHARED_ENV;
+
+  assert.equal(readEnv("TEST_SHARED_ENV", "fallback"), "fallback");
+  process.env.TEST_SHARED_ENV = "value";
+  assert.equal(readEnv("TEST_SHARED_ENV", "fallback"), "value");
+
+  if (previous === undefined) {
+    delete process.env.TEST_SHARED_ENV;
+  } else {
+    process.env.TEST_SHARED_ENV = previous;
+  }
+});
+
+test("createValidationError produces shared taxonomy errors", () => {
+  const error = createValidationError("Invalid payload", { field: "email" });
+  assert.equal(error.code, "VALIDATION_ERROR");
+  assert.equal(error.message, "Invalid payload");
+  assert.deepEqual(error.details, { field: "email" });
+});
+
+test("isStringRecord identifies string dictionaries", () => {
+  assert.equal(isStringRecord({ name: "John" }), true);
+  assert.equal(isStringRecord({ name: 123 }), false);
 });
