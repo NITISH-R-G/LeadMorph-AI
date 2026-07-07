@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "echo \"ai build handled later\"",
-    "lint": "echo \"ai lint handled later\"",
-    "typecheck": "echo \"ai typecheck handled later\"",
+    "build": "tsc -b",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
     "test": "echo \"No ai tests yet\""
   }
 }

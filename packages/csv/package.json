@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "echo \"csv build handled later\"",
-    "lint": "echo \"csv lint handled later\"",
-    "typecheck": "echo \"csv typecheck handled later\"",
+    "build": "tsc -b",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
     "test": "echo \"No csv tests yet\""
   }
 }

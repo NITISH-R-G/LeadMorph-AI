@@ -1,0 +1,42 @@
+import js from "@eslint/js";
+import importPlugin from "eslint-plugin-import";
+import tsParser from "@typescript-eslint/parser";
+import tsPlugin from "@typescript-eslint/eslint-plugin";
+
+export default [
+  {
+    ignores: [
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/dist/**",
+      "**/coverage/**",
+      "**/.turbo/**"
+    ]
+  },
+  js.configs.recommended,
+  {
+    files: ["**/*.{ts,tsx,mts,cts,js,mjs,cjs}"],
+    plugins: {
+      import: importPlugin,
+      "@typescript-eslint": tsPlugin
+    },
+    languageOptions: {
+      parser: tsParser,
+      globals: {
+        process: "readonly",
+        console: "readonly"
+      },
+      parserOptions: {
+        projectService: false
+      }
+    },
+    rules: {
+      "import/no-unresolved": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_" }
+      ],
+      "no-console": "off"
+    }
+  }
+];

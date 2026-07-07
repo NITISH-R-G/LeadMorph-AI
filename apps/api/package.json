@@ -11,9 +11,9 @@
     "typescript": "^5.9.2"
   },
   "scripts": {
-    "dev": "node src/index.js",
-    "build": "tsc -p tsconfig.json --noEmit",
-    "lint": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/index.ts",
+    "build": "tsc -b",
+    "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo \"No api tests yet\""
   }
