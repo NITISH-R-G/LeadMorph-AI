@@ -4,6 +4,7 @@
 - `LM-001` complete.
 - Repository scaffolded as a pnpm monorepo.
 - Frontend and backend dev servers verified.
+- Fresh clone onboarding verified using only `pnpm install` and the documented dev commands.
 
 ## Architecture
 - Frontend: Next.js app in `apps/web`.
@@ -26,9 +27,8 @@
 ## Verification Status
 - Tests passing: startup verification only
 - Tests failing: none at scaffold level
-- Manual checks completed: `pnpm install`, backend health check, frontend dev server check
+- Manual checks completed: `pnpm install`, backend health check, frontend dev server check, fresh-checkout onboarding verification
 
 ## Notes For Next Agent
 - Read `docs/superpowers/specs/2026-07-07-leadmorph-ai-design.md` and `docs/superpowers/plans/TASKS.md` before proceeding.
 - Preserve task IDs in commits and docs.
-
