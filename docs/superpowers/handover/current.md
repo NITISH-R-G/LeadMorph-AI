@@ -4,6 +4,7 @@
 
 - `LM-001` complete.
 - `LM-002` complete.
+- `LM-003` complete.
 - Repository scaffolded as a pnpm monorepo.
 - Frontend and backend dev servers verified.
 - Fresh clone onboarding verified using only `pnpm install` and the documented dev commands.
@@ -13,7 +14,7 @@
 
 - Frontend: Next.js app in `apps/web`.
 - Backend: Express scaffold in `apps/api`.
-- Shared contracts: placeholder packages in `packages/shared`, `packages/ai`, `packages/csv`, and `packages/ui`.
+- Shared contracts: canonical domain package in `packages/shared`, with placeholder packages in `packages/ai`, `packages/csv`, and `packages/ui`.
 
 ## Recent Decisions
 
@@ -23,18 +24,17 @@
 ## Open Risks
 
 - The scaffold is minimal and intentionally incomplete.
-- Later tasks must replace placeholder scripts with real tooling.
+- Later tasks must extend the shared contract to consuming packages without duplicating models or enums.
 
 ## Remaining Work
 
-- [ ] LM-003 Shared types, schemas, and constants package
 - [ ] LM-004 CI pipeline, formatting, hooks, and Docker baseline
 
 ## Verification Status
 
 - Tests passing: startup verification only
 - Tests failing: none at scaffold level
-- Manual checks completed: `pnpm install`, backend health check, frontend dev server check, fresh-checkout onboarding verification, full `pnpm verify`
+- Manual checks completed: `pnpm install`, backend health check, frontend dev server check, fresh-checkout onboarding verification, shared package tests/typecheck, full `pnpm verify`
 
 ## Notes For Next Agent
 

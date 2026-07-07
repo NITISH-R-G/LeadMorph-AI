@@ -6,7 +6,7 @@
     "build": "tsc -b",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "echo \"No shared tests yet\""
+    "test": "node --import tsx --test tests/**/*.test.ts"
   },
   "dependencies": {
     "zod": "^4.0.17"

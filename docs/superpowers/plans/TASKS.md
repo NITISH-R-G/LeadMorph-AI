@@ -45,34 +45,34 @@
 
 ## Task Status
 
-| ID     | Status  | Last Updated | Notes                                                                                  |
-| ------ | ------- | ------------ | -------------------------------------------------------------------------------------- |
-| LM-001 | Done    | 2026-07-07   | Reproducible repository scaffold, workspace install, and dual-service startup verified |
-| LM-002 | Done    | 2026-07-07   | Monorepo package layout, shared tooling, and full verification gate completed          |
-| LM-003 | Pending | 2026-07-07   | Shared types, schemas, and constants                                                   |
-| LM-004 | Pending | 2026-07-07   | CI, hooks, Docker baseline                                                             |
-| LM-005 | Pending | 2026-07-07   | Env matrix and secret handling                                                         |
-| LM-006 | Pending | 2026-07-07   | Frontend bootstrap and responsive shell                                                |
-| LM-007 | Pending | 2026-07-07   | Design system and theme support                                                        |
-| LM-008 | Pending | 2026-07-07   | Upload UI                                                                              |
-| LM-009 | Pending | 2026-07-07   | Client-side CSV parsing                                                                |
-| LM-010 | Pending | 2026-07-07   | Preview table and virtualization                                                       |
-| LM-011 | Pending | 2026-07-07   | Confirm import flow                                                                    |
-| LM-012 | Pending | 2026-07-07   | Express API bootstrap                                                                  |
-| LM-013 | Pending | 2026-07-07   | Logging and observability                                                              |
-| LM-014 | Pending | 2026-07-07   | API validation and error envelope                                                      |
-| LM-015 | Pending | 2026-07-07   | CSV ingestion and normalization                                                        |
-| LM-016 | Pending | 2026-07-07   | AI provider abstraction and prompt registry                                            |
-| LM-017 | Pending | 2026-07-07   | Batch orchestration and retries                                                        |
-| LM-018 | Pending | 2026-07-07   | Output validation and normalization                                                    |
-| LM-019 | Pending | 2026-07-07   | Results UI                                                                             |
-| LM-020 | Pending | 2026-07-07   | Progress tracking UX                                                                   |
-| LM-021 | Pending | 2026-07-07   | Unit test suite                                                                        |
-| LM-022 | Pending | 2026-07-07   | Integration tests                                                                      |
-| LM-023 | Pending | 2026-07-07   | End-to-end tests                                                                       |
-| LM-024 | Pending | 2026-07-07   | AI evaluation suite                                                                    |
-| LM-025 | Pending | 2026-07-07   | Hardening                                                                              |
-| LM-026 | Pending | 2026-07-07   | Docs and release packaging                                                             |
+| ID     | Status  | Last Updated | Notes                                                                                                |
+| ------ | ------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| LM-001 | Done    | 2026-07-07   | Reproducible repository scaffold, workspace install, and dual-service startup verified               |
+| LM-002 | Done    | 2026-07-07   | Monorepo package layout, shared tooling, and full verification gate completed                        |
+| LM-003 | Done    | 2026-07-07   | Shared domain package with schemas, branded types, API compatibility tests, and single-entry exports |
+| LM-004 | Pending | 2026-07-07   | CI, hooks, Docker baseline                                                                           |
+| LM-005 | Pending | 2026-07-07   | Env matrix and secret handling                                                                       |
+| LM-006 | Pending | 2026-07-07   | Frontend bootstrap and responsive shell                                                              |
+| LM-007 | Pending | 2026-07-07   | Design system and theme support                                                                      |
+| LM-008 | Pending | 2026-07-07   | Upload UI                                                                                            |
+| LM-009 | Pending | 2026-07-07   | Client-side CSV parsing                                                                              |
+| LM-010 | Pending | 2026-07-07   | Preview table and virtualization                                                                     |
+| LM-011 | Pending | 2026-07-07   | Confirm import flow                                                                                  |
+| LM-012 | Pending | 2026-07-07   | Express API bootstrap                                                                                |
+| LM-013 | Pending | 2026-07-07   | Logging and observability                                                                            |
+| LM-014 | Pending | 2026-07-07   | API validation and error envelope                                                                    |
+| LM-015 | Pending | 2026-07-07   | CSV ingestion and normalization                                                                      |
+| LM-016 | Pending | 2026-07-07   | AI provider abstraction and prompt registry                                                          |
+| LM-017 | Pending | 2026-07-07   | Batch orchestration and retries                                                                      |
+| LM-018 | Pending | 2026-07-07   | Output validation and normalization                                                                  |
+| LM-019 | Pending | 2026-07-07   | Results UI                                                                                           |
+| LM-020 | Pending | 2026-07-07   | Progress tracking UX                                                                                 |
+| LM-021 | Pending | 2026-07-07   | Unit test suite                                                                                      |
+| LM-022 | Pending | 2026-07-07   | Integration tests                                                                                    |
+| LM-023 | Pending | 2026-07-07   | End-to-end tests                                                                                     |
+| LM-024 | Pending | 2026-07-07   | AI evaluation suite                                                                                  |
+| LM-025 | Pending | 2026-07-07   | Hardening                                                                                            |
+| LM-026 | Pending | 2026-07-07   | Docs and release packaging                                                                           |
 
 ---
 
