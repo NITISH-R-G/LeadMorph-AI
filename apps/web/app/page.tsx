@@ -2,14 +2,20 @@ import type { CSSProperties } from "react";
 import {
   AppShell,
   Badge,
+  Alert,
   Button,
   Card,
+  Checkbox,
   Container,
   Dropzone,
   EmptyState,
   Grid,
+  Input,
+  Label,
+  Progress,
   Section,
   Skeleton,
+  Spinner,
   Stack
 } from "@leadmorph-ai/ui";
 
@@ -222,6 +228,61 @@ export default function HomePage() {
                 </div>
               </Stack>
             </Card>
+          </Container>
+        </Section>
+
+        <Section>
+          <Container>
+            <Grid min="18rem">
+              <Card>
+                <Stack gap="1rem">
+                  <Badge tone="neutral">Form primitives</Badge>
+                  <h2>Inputs that will power upload and mapping flows</h2>
+                  <Input
+                    id="lead-name"
+                    label="Lead name"
+                    placeholder="Acme Corp"
+                  />
+                  <Input
+                    id="lead-email"
+                    label="Email"
+                    placeholder="alex@acme.com"
+                    type="email"
+                  />
+                  <label className="lm-field">
+                    <span className="lm-field__label">Source format</span>
+                    <select className="lm-select" defaultValue="csv">
+                      <option value="csv">CSV</option>
+                      <option value="xlsx">XLSX</option>
+                    </select>
+                  </label>
+                  <Checkbox label="Require email before import" />
+                  <div className="lm-toolbar">
+                    <Label>Validation progress</Label>
+                    <Spinner label="Validating" />
+                  </div>
+                  <Progress value={74} label="Validation progress" />
+                </Stack>
+              </Card>
+
+              <Card>
+                <Stack gap="1rem">
+                  <Badge tone="neutral">Feedback primitives</Badge>
+                  <h2>Clear signals for success, warning, and failure</h2>
+                  <Alert tone="success" title="Ready">
+                    The current shell is responsive, accessible, and
+                    token-driven.
+                  </Alert>
+                  <Alert tone="warning" title="Preview pending">
+                    CSV parsing and row mapping will be added in the next task.
+                  </Alert>
+                  <Alert tone="accent" title="Design note">
+                    Every feature should consume the shared UI package unless
+                    there is a documented exception.
+                  </Alert>
+                </Stack>
+              </Card>
+            </Grid>
           </Container>
         </Section>
       </main>
