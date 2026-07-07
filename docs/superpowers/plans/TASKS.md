@@ -54,7 +54,7 @@
 | LM-004  | In Progress | 2026-07-07   | CI, hooks, Docker implementation complete; runtime Docker verification pending                       |
 | LM-004A | Pending     | 2026-07-07   | Docker runtime verification once a Docker daemon is available                                        |
 | LM-005  | Done        | 2026-07-07   | Env matrix, runtime config validation, and secret-handling guidance                                  |
-| LM-006  | Pending     | 2026-07-07   | Frontend bootstrap and responsive shell                                                              |
+| LM-006  | Done        | 2026-07-07   | Responsive app shell, design tokens, and shared UI primitives                                        |
 | LM-007  | Pending     | 2026-07-07   | Design system and theme support                                                                      |
 | LM-008  | Pending     | 2026-07-07   | Upload UI                                                                                            |
 | LM-009  | Pending     | 2026-07-07   | Client-side CSV parsing                                                                              |
@@ -451,6 +451,19 @@
 **Handover Notes**
 
 - Include any layout primitives that later features should reuse.
+
+**Implementation Notes**
+
+- Introduced a token-driven UI package with composable primitives for container, section, surface, stack, grid, card, button, badge, dropzone, skeleton, empty state, and app shell.
+- Built a responsive landing shell in the Next.js app with a strong upload centerpiece, KPI cards, state panels, and a table frame for future preview work.
+- Added global styling primitives, accessibility foundations, reduced-motion support, and semantic landmarks.
+
+**Verification**
+
+- `pnpm --filter @leadmorph-ai/web typecheck`
+- `pnpm --filter @leadmorph-ai/ui typecheck`
+- `pnpm lint`
+- `pnpm verify`
 
 ---
 
