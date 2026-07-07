@@ -1,0 +1,11 @@
+{
+  "name": "@leadmorph-ai/csv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"csv build handled later\"",
+    "lint": "echo \"csv lint handled later\"",
+    "typecheck": "echo \"csv typecheck handled later\"",
+    "test": "echo \"No csv tests yet\""
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@leadmorph-ai/ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"ai build handled later\"",
+    "lint": "echo \"ai lint handled later\"",
+    "typecheck": "echo \"ai typecheck handled later\"",
+    "test": "echo \"No ai tests yet\""
+  }
+}

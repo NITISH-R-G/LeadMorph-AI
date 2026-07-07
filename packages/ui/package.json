@@ -1,0 +1,11 @@
+{
+  "name": "@leadmorph-ai/ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"ui build handled later\"",
+    "lint": "echo \"ui lint handled later\"",
+    "typecheck": "echo \"ui typecheck handled later\"",
+    "test": "echo \"No ui tests yet\""
+  }
+}
