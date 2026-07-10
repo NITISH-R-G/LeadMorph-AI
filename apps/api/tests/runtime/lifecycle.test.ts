@@ -9,15 +9,16 @@ describe("Runtime Lifecycle", () => {
     if (runtime) {
       await runtime.stop();
     }
+    runtime = undefined as any;
   });
 
   it("should start and stop cleanly", async () => {
     runtime = createRuntime({ dbPath: ":memory:" });
 
     await runtime.start();
-    assert(runtime.context);
-    assert(runtime.context.db);
-    assert(runtime.context.repositories.imports);
+    assert.ok(runtime.context);
+    assert.ok(runtime.context.db);
+    assert.ok(runtime.context.repositories.imports);
 
     await runtime.stop();
   });
@@ -27,13 +28,13 @@ describe("Runtime Lifecycle", () => {
     await runtime.start();
 
     const { repositories } = runtime.context;
-    assert(repositories.imports);
-    assert(repositories.sessions);
-    assert(repositories.checkpoints);
-    assert(repositories.deadLetters);
-    assert(repositories.evaluations);
-    assert(repositories.metrics);
-    assert(repositories.uow);
+    assert.ok(repositories.imports);
+    assert.ok(repositories.sessions);
+    assert.ok(repositories.checkpoints);
+    assert.ok(repositories.deadLetters);
+    assert.ok(repositories.evaluations);
+    assert.ok(repositories.metrics);
+    assert.ok(repositories.uow);
   });
 
   it("should provide observability dependencies", async () => {
@@ -41,9 +42,18 @@ describe("Runtime Lifecycle", () => {
     await runtime.start();
 
     const { observability } = runtime.context;
-    assert(observability.eventBus);
-    assert(observability.metrics);
-    assert(observability.tracer);
-    assert(observability.logger);
+    assert.ok(observability.eventBus);
+    assert.ok(observability.metrics);
+    assert.ok(observability.tracer);
+    assert.ok(observability.logger);
+  });
+
+  it("should provide reliability dependencies", async () => {
+    runtime = createRuntime({ dbPath: ":memory:" });
+    await runtime.start();
+
+    const { reliability } = runtime.context;
+    assert.ok(reliability.circuitBreaker);
+    assert.ok(reliability.clock);
   });
 });
