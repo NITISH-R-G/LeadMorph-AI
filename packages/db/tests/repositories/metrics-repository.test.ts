@@ -81,4 +81,23 @@ describe("DrizzleMetricsRepository", () => {
     assert.equal(results.length, 1);
     assert.equal(results[0].id, "metric-3");
   });
+
+  it("should return empty array for non-existent metric name", async () => {
+    const results = await repository.getByName("non-existent");
+    assert.equal(results.length, 0);
+  });
+
+  it("should throw on duplicate ID creation", async () => {
+    const metric: MetricRecord = {
+      id: "dup-metric",
+      name: "batch.latency",
+      value: 1.0,
+      timestamp: new Date()
+    };
+
+    await repository.create(metric);
+    await assert.rejects(() => repository.create(metric), {
+      code: "SQLITE_CONSTRAINT_PRIMARYKEY"
+    });
+  });
 });

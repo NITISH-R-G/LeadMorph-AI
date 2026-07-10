@@ -46,9 +46,10 @@ describe("DrizzleEvaluationRepository", () => {
       );
     `);
 
+    const createdAt = Date.now();
     sqlite.exec(`
       INSERT INTO prompt_versions (id, prompt_name, version, template, created_at)
-      VALUES ('pv-1', 'test-prompt', 1, 'template', ${Date.now()});
+      VALUES ('pv-1', 'test-prompt', 1, 'template', ${createdAt});
     `);
   });
 
@@ -68,7 +69,7 @@ describe("DrizzleEvaluationRepository", () => {
     await repository.createRun(run);
     const retrieved = await repository.getRun("run-1");
 
-    assert(retrieved);
+    assert.ok(retrieved);
     assert.equal(retrieved.id, "run-1");
     assert.equal(retrieved.totalCases, 10);
   });
@@ -107,5 +108,54 @@ describe("DrizzleEvaluationRepository", () => {
     assert.equal(results.length, 2);
     assert.equal(results[0].passed, true);
     assert.equal(results[1].passed, false);
+  });
+
+  it("should return empty array for non-existent run results", async () => {
+    const results = await repository.getResultsByRun("non-existent-run");
+    assert.equal(results.length, 0);
+  });
+
+  it("should return undefined for non-existent run", async () => {
+    const run = await repository.getRun("non-existent");
+    assert.equal(run, undefined);
+  });
+
+  it("should throw on duplicate run ID creation", async () => {
+    const run: EvaluationRunRecord = {
+      id: "dup-run",
+      promptVersionId: "pv-1",
+      status: "pending",
+      totalCases: 5,
+      createdAt: new Date()
+    };
+
+    await repository.createRun(run);
+    await assert.rejects(() => repository.createRun(run), {
+      code: "SQLITE_CONSTRAINT_PRIMARYKEY"
+    });
+  });
+
+  it("should throw on duplicate result ID creation", async () => {
+    const run: EvaluationRunRecord = {
+      id: "run-dup",
+      promptVersionId: "pv-1",
+      status: "completed",
+      totalCases: 1,
+      createdAt: new Date()
+    };
+    await repository.createRun(run);
+
+    const result: EvaluationResultRecord = {
+      id: "res-dup",
+      runId: "run-dup",
+      testCaseId: "tc-1",
+      passed: true,
+      createdAt: new Date()
+    };
+
+    await repository.createResult(result);
+    await assert.rejects(() => repository.createResult(result), {
+      code: "SQLITE_CONSTRAINT_PRIMARYKEY"
+    });
   });
 });

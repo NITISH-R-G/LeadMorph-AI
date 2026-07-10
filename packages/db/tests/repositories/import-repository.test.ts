@@ -48,7 +48,7 @@ describe("DrizzleImportRepository", () => {
     await repository.create(importRecord);
     const retrieved = await repository.get("test-1");
 
-    assert(retrieved);
+    assert.ok(retrieved);
     assert.equal(retrieved.id, "test-1");
     assert.equal(retrieved.source, "csv-upload");
     assert.equal(retrieved.status, "pending");
@@ -67,12 +67,27 @@ describe("DrizzleImportRepository", () => {
     await repository.update({ id: "test-2", status: "processing" });
     const retrieved = await repository.get("test-2");
 
-    assert(retrieved);
+    assert.ok(retrieved);
     assert.equal(retrieved.status, "processing");
   });
 
   it("should return undefined for non-existent import", async () => {
     const retrieved = await repository.get("non-existent");
     assert.equal(retrieved, undefined);
+  });
+
+  it("should throw on duplicate ID creation", async () => {
+    const importRecord: ImportRecord = {
+      id: "dup-1",
+      source: "csv-upload",
+      status: "pending",
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
+
+    await repository.create(importRecord);
+    await assert.rejects(() => repository.create(importRecord), {
+      code: "SQLITE_CONSTRAINT_PRIMARYKEY"
+    });
   });
 });
