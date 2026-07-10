@@ -109,3 +109,22 @@ export interface EvaluationRepository {
   createResult(result: EvaluationResultRecord, tx?: any): Promise<void>;
   getResultsByRun(runId: string, tx?: any): Promise<EvaluationResultRecord[]>;
 }
+
+export interface MetricRecord {
+  id: string;
+  name: string;
+  value: number;
+  tags?: any | null;
+  timestamp: Date;
+}
+
+export interface MetricsRepository {
+  create(metric: MetricRecord, tx?: any): Promise<void>;
+  getByName(name: string, tx?: any): Promise<MetricRecord[]>;
+  getByNameAndTimeRange(
+    name: string,
+    start: Date,
+    end: Date,
+    tx?: any
+  ): Promise<MetricRecord[]>;
+}
