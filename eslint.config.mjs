@@ -24,7 +24,14 @@ export default [
       parser: tsParser,
       globals: {
         process: "readonly",
-        console: "readonly"
+        console: "readonly",
+        File: "readonly",
+        FileReader: "readonly",
+        performance: "readonly",
+        window: "readonly",
+        document: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly"
       },
       parserOptions: {
         projectService: false
@@ -32,6 +39,7 @@ export default [
     },
     rules: {
       "import/no-unresolved": "off",
+      "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_" }
