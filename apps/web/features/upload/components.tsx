@@ -1,6 +1,6 @@
 "use client";
 /* global HTMLInputElement, HTMLDivElement */
-import type { ChangeEvent, DragEvent, KeyboardEvent } from "react";
+import type { ChangeEvent, DragEvent, KeyboardEvent, RefObject } from "react";
 import {
   Alert,
   Badge,
@@ -14,13 +14,28 @@ import {
 } from "@leadmorph-ai/ui";
 import { formatFileSize } from "./lib";
 import type { UploadIssue } from "./types";
-import { useUploadStateMachine } from "./hooks";
+
+interface UploadFeatureProps {
+  status: "idle" | "file-selected" | "preview-generating" | "preview-ready";
+  dragActive: boolean;
+  issue: UploadIssue | null;
+  file: File | null;
+  summary: { name: string; sizeBytes: number; type: string } | null;
+  rowEstimate: string;
+  telemetryCount: number;
+  inputRef: RefObject<HTMLInputElement | null>;
+  onDragEnter: () => void;
+  onDragLeave: () => void;
+  onDrop: (_file: File | null) => void;
+  onBrowseClick: () => void;
+  onInputChange: (_file: File | null) => void;
+  onRemoveFile: () => void;
+}
 
 function UploadIssueBanner({ issue }: { issue: UploadIssue | null }) {
   if (!issue) {
     return null;
   }
-
   return (
     <Alert tone="danger" title="Upload validation failed">
       {issue.message}
@@ -28,24 +43,40 @@ function UploadIssueBanner({ issue }: { issue: UploadIssue | null }) {
   );
 }
 
-export function UploadFeature() {
-  const upload = useUploadStateMachine();
-
-  function onInputChange(event: ChangeEvent<HTMLInputElement>) {
-    upload.chooseFile(event.target.files?.[0] ?? null);
+export function UploadFeature({
+  status,
+  dragActive,
+  issue,
+  file: _file,
+  summary,
+  rowEstimate,
+  telemetryCount,
+  inputRef,
+  onDragEnter,
+  onDragLeave,
+  onDrop,
+  onBrowseClick,
+  onInputChange,
+  onRemoveFile
+}: UploadFeatureProps) {
+  function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
+    onInputChange(event.target.files?.[0] ?? null);
   }
 
-  function onDrop(event: DragEvent<HTMLDivElement>) {
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
-    upload.onDrop(event.dataTransfer.files?.[0] ?? null);
+    onDrop(event.dataTransfer.files?.[0] ?? null);
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      upload.onBrowseClick();
+      onBrowseClick();
     }
   }
+
+  const isReady = status === "preview-ready";
+  const isValidating = status === "file-selected";
 
   return (
     <Card>
@@ -55,20 +86,20 @@ export function UploadFeature() {
             <Badge tone="accent">Upload workflow</Badge>
             <h2>Upload your CSV</h2>
           </Stack>
-          <Badge tone={upload.state === "ready" ? "success" : "neutral"}>
-            {upload.state === "ready" ? "Ready" : "Awaiting file"}
+          <Badge tone={isReady ? "success" : "neutral"}>
+            {isReady ? "Ready" : "Awaiting file"}
           </Badge>
         </div>
 
         <div
           className={`lm-upload-zone ${
-            upload.dragActive ? "lm-upload-zone--dragging" : ""
+            dragActive ? "lm-upload-zone--dragging" : ""
           }`}
-          onDragEnter={upload.onDragEnter}
-          onDragLeave={upload.onDragLeave}
+          onDragEnter={onDragEnter}
+          onDragLeave={onDragLeave}
           onDragOver={(event) => event.preventDefault()}
-          onDrop={onDrop}
-          onKeyDown={onKeyDown}
+          onDrop={handleDrop}
+          onKeyDown={handleKeyDown}
           role="button"
           tabIndex={0}
           aria-label="Upload CSV file"
@@ -82,11 +113,7 @@ export function UploadFeature() {
                 </h3>
               </Stack>
               <Spinner
-                label={
-                  upload.state === "validating"
-                    ? "Validating file"
-                    : "Awaiting file"
-                }
+                label={isValidating ? "Validating file" : "Awaiting file"}
               />
             </div>
             <p className="lm-upload-zone__copy">
@@ -95,21 +122,30 @@ export function UploadFeature() {
               immediate and actionable.
             </p>
             <input
-              ref={upload.inputRef}
+              ref={inputRef}
               accept=".csv,text/csv,application/csv"
               aria-label="CSV file input"
               className="lm-file-input"
-              onChange={onInputChange}
+              onChange={handleInputChange}
               type="file"
             />
             <div className="lm-dropzone__actions">
-              <Button onClick={upload.onBrowseClick}>Choose file</Button>
-              <Button variant="secondary" onClick={upload.removeFile}>
+              <Button
+                onClick={onBrowseClick}
+                disabled={isValidating || status === "preview-generating"}
+              >
+                Choose file
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={onRemoveFile}
+                disabled={status === "idle"}
+              >
                 Remove file
               </Button>
             </div>
 
-            {upload.state === "idle" ? (
+            {status === "idle" ? (
               <EmptyState>
                 <Stack gap="0.5rem">
                   <strong>No file selected</strong>
@@ -121,48 +157,42 @@ export function UploadFeature() {
               </EmptyState>
             ) : null}
 
-            {upload.state === "validating" ? (
+            {isValidating ? (
               <Stack gap="0.5rem">
                 <Progress value={35} label="Validating file" />
                 <Skeleton style={{ height: "1rem", width: "68%" }} />
               </Stack>
             ) : null}
 
-            {upload.summary ? (
+            {summary ? (
               <div className="lm-upload-summary">
                 <div>
                   <span className="lm-upload-summary__label">
                     Selected file
                   </span>
-                  <strong>{upload.summary.name}</strong>
+                  <strong>{summary.name}</strong>
                 </div>
                 <div>
                   <span className="lm-upload-summary__label">Size</span>
-                  <strong>{formatFileSize(upload.summary.sizeBytes)}</strong>
+                  <strong>{formatFileSize(summary.sizeBytes)}</strong>
                 </div>
                 <div>
                   <span className="lm-upload-summary__label">Type</span>
-                  <strong>{upload.summary.type}</strong>
+                  <strong>{summary.type}</strong>
                 </div>
                 <div>
                   <span className="lm-upload-summary__label">Estimate</span>
-                  <strong>{upload.rowEstimate}</strong>
+                  <strong>{rowEstimate}</strong>
                 </div>
               </div>
             ) : null}
 
             <div className="lm-upload-meta">
               <span>Telemetry</span>
-              <code>{upload.telemetry.length} events recorded</code>
+              <code>{telemetryCount} events recorded</code>
             </div>
 
-            <UploadIssueBanner issue={upload.issue} />
-
-            {upload.state === "ready" ? (
-              <Alert tone="success" title="File ready">
-                The file passed upload validation and is ready for preview.
-              </Alert>
-            ) : null}
+            <UploadIssueBanner issue={issue} />
           </Stack>
         </div>
       </Stack>

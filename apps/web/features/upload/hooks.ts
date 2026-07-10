@@ -1,6 +1,5 @@
-/* eslint-disable no-unused-vars */
 "use client";
-/* global File, HTMLInputElement */
+/* global HTMLInputElement */
 import { useMemo, useRef, useState, type RefObject } from "react";
 import { getUploadEstimate, summarizeFile, validateUploadFile } from "./lib";
 import type { UploadFileSummary, UploadIssue, UploadState } from "./types";
