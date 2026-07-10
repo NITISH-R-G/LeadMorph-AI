@@ -31,7 +31,9 @@ export default [
         window: "readonly",
         document: "readonly",
         setTimeout: "readonly",
-        clearTimeout: "readonly"
+        clearTimeout: "readonly",
+        URL: "readonly",
+        Buffer: "readonly"
       },
       parserOptions: {
         projectService: false
