@@ -6,3 +6,4 @@ export * from "./drizzle-dead-letter-repository.js";
 export * from "./drizzle-evaluation-repository.js";
 export * from "./drizzle-unit-of-work.js";
 export * from "./drizzle-metrics-repository.js";
+export * from "./drizzle-job-repository.js";
