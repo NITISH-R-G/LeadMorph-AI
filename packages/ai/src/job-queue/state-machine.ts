@@ -22,5 +22,12 @@ export function canTransition(from: JobStatus, to: JobStatus): boolean {
 }
 
 export function isTerminal(status: JobStatus): boolean {
-  return VALID_TRANSITIONS[status].length === 0;
+  return VALID_TRANSITIONS[status]?.length === 0;
+}
+
+export function transitionJob(current: JobStatus, next: JobStatus): JobStatus {
+  if (!canTransition(current, next)) {
+    throw new Error(`Invalid transition: ${current} → ${next}`);
+  }
+  return next;
 }
