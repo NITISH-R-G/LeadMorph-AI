@@ -1,6 +1,7 @@
 {
   "name": "@leadmorph-ai/ai",
   "private": true,
+  "description": "AI provider abstraction and reliability pipeline (retries, checkpointing, dead-letter handling) for LeadMorph-AI.",
   "type": "module",
   "scripts": {
     "build": "tsc -b",

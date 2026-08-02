@@ -1,6 +1,7 @@
 {
   "name": "@leadmorph-ai/api",
   "private": true,
+  "description": "Express backend for LeadMorph-AI (CSV import pipeline API).",
   "type": "module",
   "dependencies": {
     "express": "^5.1.0"

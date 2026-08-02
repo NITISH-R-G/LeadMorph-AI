@@ -1,6 +1,7 @@
 {
   "name": "@leadmorph-ai/csv",
   "private": true,
+  "description": "CSV parsing and normalization for LeadMorph-AI.",
   "type": "module",
   "scripts": {
     "build": "tsc -b",

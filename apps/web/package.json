@@ -1,6 +1,7 @@
 {
   "name": "@leadmorph-ai/web",
   "private": true,
+  "description": "Next.js frontend for LeadMorph-AI.",
   "type": "module",
   "dependencies": {
     "next": "^15.4.6",

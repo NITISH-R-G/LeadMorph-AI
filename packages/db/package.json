@@ -1,7 +1,7 @@
 {
   "name": "@leadmorph/db",
   "version": "0.1.0",
-  "description": "",
+  "description": "Drizzle ORM schema and repositories for LeadMorph-AI.",
   "main": "src/index.ts",
   "scripts": {
     "test": "node --import tsx --test tests/**/*.test.ts"

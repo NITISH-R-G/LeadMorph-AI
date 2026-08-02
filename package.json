@@ -2,6 +2,25 @@
   "name": "leadmorph-ai",
   "private": true,
   "version": "0.1.0",
+  "description": "Intelligently import and normalize CSV lead data into GrowEasy CRM format.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NITISH-R-G/LeadMorph-AI.git"
+  },
+  "homepage": "https://github.com/NITISH-R-G/LeadMorph-AI#readme",
+  "bugs": {
+    "url": "https://github.com/NITISH-R-G/LeadMorph-AI/issues"
+  },
+  "keywords": [
+    "csv",
+    "lead-import",
+    "crm",
+    "groweasy",
+    "monorepo",
+    "pnpm",
+    "typescript"
+  ],
   "packageManager": "pnpm@11.7.0",
   "scripts": {
     "setup": "pnpm install",

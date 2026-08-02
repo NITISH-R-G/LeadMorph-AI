@@ -1,6 +1,7 @@
 {
   "name": "@leadmorph-ai/shared",
   "private": true,
+  "description": "Shared domain contracts, validation, and runtime config for LeadMorph-AI.",
   "type": "module",
   "scripts": {
     "build": "tsc -b",
