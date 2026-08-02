@@ -1,5 +1,7 @@
 # LeadMorph-AI
 
+> Turn messy CSV lead exports into clean, CRM-ready records — automatically.
+
 [![CI](https://github.com/NITISH-R-G/LeadMorph-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/NITISH-R-G/LeadMorph-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/NITISH-R-G/LeadMorph-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/NITISH-R-G/LeadMorph-AI/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -84,6 +86,8 @@ Cross-package dependency rules are documented in [`dependency-graph.md`](depende
 ## Contributing
 
 Contributions are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, coding conventions, and the PR process.
+
+If this project is useful to you, consider starring the repo — it helps others discover it.
 
 ## Security
 
